@@ -1,0 +1,5 @@
+build/
+*.apk
+*.keystore
+__pycache__/
+pc/mixxxo-bridge

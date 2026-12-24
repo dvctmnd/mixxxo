@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="app.mixxxo"
+    android:versionCode="17"
+    android:versionName="3.0">
+
+    <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="36" />
+
+    <!-- MIXXXO Wireless: MIDI over Wi-Fi to mixxxo-bridge on the PC, track list and
+         waveforms over plain HTTP from mixxxo-library on the PC (hence cleartext) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Wi-Fi lock (low latency mode) while the app is open -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- android.media.midi (USB MIDI mode) -->
+    <uses-feature android:name="android.software.midi" android:required="true" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

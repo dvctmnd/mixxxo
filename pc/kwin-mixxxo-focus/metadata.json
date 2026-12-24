@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Id": "mixxxo-focus",
+        "Name": "MIXXXO focus",
+        "Description": "Lets the MIXXXO app give Mixxx's window the keyboard focus for library moves",
+        "Authors": [{"Name": "MIXXXO"}],
+        "License": "MIT",
+        "Version": "1.0",
+        "EnabledByDefault": true
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "KWin/Script"
+}

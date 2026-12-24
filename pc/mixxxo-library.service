@@ -1,0 +1,10 @@
+[Unit]
+Description=MIXXXO library server (Mixxx track list and waveforms for the MIXXXO phone app)
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/bin/mixxxo-library
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target

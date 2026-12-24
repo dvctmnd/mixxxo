@@ -1,0 +1,894 @@
+<?xml version='1.0' encoding='utf-8'?>
+<MixxxControllerPreset mixxxVersion="" schemaVersion="1">
+    <info>
+        <name>NEUNEUNEUNEU</name>
+    </info>
+    <controller id="">
+        <scriptfiles>
+            <file filename="NEUNEUNEUNEU.js" functionprefix="MIDImix"/>
+        </scriptfiles>
+        <controls>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.loopToggle</key>
+                <description>Mute 1: deck 1 loop on/off, LED blinks with the running loop</description>
+                <status>0x90</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 1 Rec Arm: Ch1 play</description>
+                <status>0x90</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 2: deck 1 loop in</description>
+                <status>0x80</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 2: deck 1 loop in</description>
+                <status>0x90</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 2: deck 1 beatjump backward</description>
+                <status>0x80</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 2: deck 1 beatjump backward</description>
+                <status>0x90</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 3: deck 1 loop out</description>
+                <status>0x80</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 3: deck 1 loop out</description>
+                <status>0x90</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 3: deck 1 beatjump forward</description>
+                <status>0x80</status>
+                <midino>0x09</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 3: deck 1 beatjump forward</description>
+                <status>0x90</status>
+                <midino>0x09</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 4: deck 2 loop in</description>
+                <status>0x80</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 4: deck 2 loop in</description>
+                <status>0x90</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 4: deck 2 beatjump backward</description>
+                <status>0x80</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 4: deck 2 beatjump backward</description>
+                <status>0x90</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 5: deck 2 loop out</description>
+                <status>0x80</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Mute 5: deck 2 loop out</description>
+                <status>0x90</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 5: deck 2 beatjump forward</description>
+                <status>0x80</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 5: deck 2 beatjump forward</description>
+                <status>0x90</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.loopToggle</key>
+                <description>Mute 6: deck 2 loop on/off, LED blinks with the running loop</description>
+                <status>0x90</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 6 Rec Arm: Ch2 play</description>
+                <status>0x90</status>
+                <midino>0x12</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.libraryUpOrTab</key>
+                <description>Mute 7: library up, hold to keep moving (shifted: Tab, folder tree / track list)</description>
+                <status>0x80</status>
+                <midino>0x13</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.libraryUpOrTab</key>
+                <description>Mute 7: library up, hold to keep moving (shifted: Tab, folder tree / track list)</description>
+                <status>0x90</status>
+                <midino>0x13</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 1 fader: Ch1 volume</description>
+                <status>0xB0</status>
+                <midino>0x13</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 7: load selected track into deck 1</description>
+                <status>0x90</status>
+                <midino>0x15</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.libraryDownOrFolder</key>
+                <description>Mute 8: library down, hold to keep moving (shifted: open / close the selected folder in the folder tree)</description>
+                <status>0x80</status>
+                <midino>0x16</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.libraryDownOrFolder</key>
+                <description>Mute 8: library down, hold to keep moving (shifted: open / close the selected folder in the folder tree)</description>
+                <status>0x90</status>
+                <midino>0x16</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Rec Arm 8: load selected track into deck 2</description>
+                <status>0x90</status>
+                <midino>0x18</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.beatSizeUp</key>
+                <description>Bank Left: beat size x2 for loops and jumps, deck 1 (shifted: deck 2)</description>
+                <status>0x90</status>
+                <midino>0x19</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.beatSizeDown</key>
+                <description>Bank Right: beat size /2 for loops and jumps, deck 1 (shifted: deck 2)</description>
+                <status>0x90</status>
+                <midino>0x1A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.shiftToggle</key>
+                <description>Shift toggle (Solo button)</description>
+                <status>0x90</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 6 fader: Ch2 volume</description>
+                <status>0xB0</status>
+                <midino>0x35</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.rateHard</key>
+                <description>Fader 2: deck 1 hard speed, +/-8%, middle = no change (adds to fader 3)</description>
+                <status>0xB0</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.rateSoft</key>
+                <description>Fader 3: deck 1 soft speed, +/-1.5%, middle = no change (adds to fader 2)</description>
+                <status>0xB0</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.rateSoft</key>
+                <description>Fader 4: deck 2 soft speed, +/-1.5%, middle = no change (adds to fader 5)</description>
+                <status>0xB0</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.rateHard</key>
+                <description>Fader 5: deck 2 hard speed, +/-8%, middle = no change (adds to fader 4)</description>
+                <status>0xB0</status>
+                <midino>0x31</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.headVolume</key>
+                <description>Fader 7: headphone volume, top of the fader = 60% of the Mixxx knob</description>
+                <status>0xB0</status>
+                <midino>0x39</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>headMix</key>
+                <description>Fader 8: headphone cue / master mix</description>
+                <status>0xB0</status>
+                <midino>0x3D</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.fxMix</key>
+                <description>Master fader: overall FX dry/wet for both decks (scales the two effect volume knobs)</description>
+                <status>0xB0</status>
+                <midino>0x3E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 1 knob 1: deck 1 gain</description>
+                <status>0xB0</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>MIDImix.filterLeft</key>
+                <description>Column 1 knob 2: deck 1 filter to the left (cuts highs and mids), rests fully right, turn left for more</description>
+                <status>0xB0</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>MIDImix.filterRight</key>
+                <description>Column 1 knob 3: deck 1 filter to the right (cuts lows), rests fully right, turn left for more</description>
+                <status>0xB0</status>
+                <midino>0x12</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>MIDImix.eqHigh</key>
+                <description>Column 2 knob 1: deck 1 EQ high</description>
+                <status>0xB0</status>
+                <midino>0x14</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>MIDImix.eqMid</key>
+                <description>Column 2 knob 2: deck 1 EQ mid</description>
+                <status>0xB0</status>
+                <midino>0x15</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>MIDImix.eqLow</key>
+                <description>Column 2 knob 3: deck 1 EQ low</description>
+                <status>0xB0</status>
+                <midino>0x16</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>super1</key>
+                <description>Column 7 knob 2: deck 1 effect intensity (super knob of effect unit 1)</description>
+                <status>0xB0</status>
+                <midino>0x37</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>MIDImix.fxSwitch</key>
+                <description>Column 7 knob 3: deck 1 effect select, left to right: all off / only FX 1 / only FX 2 / only FX 3 / only FX 4 / all on</description>
+                <status>0xB0</status>
+                <midino>0x38</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit1]</group>
+                <key>MIDImix.fxUnitMix</key>
+                <description>Column 7 knob 1: deck 1 effect dry/wet (scaled by the master fader)</description>
+                <status>0xB0</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.direct</key>
+                <description>Column 6 knob 1: deck 2 gain</description>
+                <status>0xB0</status>
+                <midino>0x32</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>MIDImix.filterLeft</key>
+                <description>Column 6 knob 2: deck 2 filter to the left (cuts highs and mids), rests fully right, turn left for more</description>
+                <status>0xB0</status>
+                <midino>0x33</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>MIDImix.filterRight</key>
+                <description>Column 6 knob 3: deck 2 filter to the right (cuts lows), rests fully right, turn left for more</description>
+                <status>0xB0</status>
+                <midino>0x34</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>MIDImix.eqHigh</key>
+                <description>Column 5 knob 1: deck 2 EQ high</description>
+                <status>0xB0</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>MIDImix.eqMid</key>
+                <description>Column 5 knob 2: deck 2 EQ mid</description>
+                <status>0xB0</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>MIDImix.eqLow</key>
+                <description>Column 5 knob 3: deck 2 EQ low</description>
+                <status>0xB0</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>super1</key>
+                <description>Column 8 knob 2: deck 2 effect intensity (super knob of effect unit 2)</description>
+                <status>0xB0</status>
+                <midino>0x3B</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>MIDImix.fxSwitch</key>
+                <description>Column 8 knob 3: deck 2 effect select, left to right: all off / only FX 1 / only FX 2 / only FX 3 / only FX 4 / all on</description>
+                <status>0xB0</status>
+                <midino>0x3C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit2]</group>
+                <key>MIDImix.fxUnitMix</key>
+                <description>Column 8 knob 1: deck 2 effect dry/wet (scaled by the master fader)</description>
+                <status>0xB0</status>
+                <midino>0x3A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit3_Effect1]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 3 knob 1: deck 1 Claudinho Rewind (reverse echo) amount, shifted: Claudinho Chaos (slice mangler) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x18</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit3_Effect2]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 3 knob 2: deck 1 Claudinho Spiral (frequency-shifter echo) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x19</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit3_Effect3]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 3 knob 3: deck 1 Claudinho Vox (talking vowel filter) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x1A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit4_Effect1]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 4 knob 1: deck 2 Claudinho Rewind (reverse echo) amount, shifted: Claudinho Chaos (slice mangler) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x1C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit4_Effect2]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 4 knob 2: deck 2 Claudinho Spiral (frequency-shifter echo) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x1D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EffectRack1_EffectUnit4_Effect3]</group>
+                <key>MIDImix.cfxKnob</key>
+                <description>Column 4 knob 3: deck 2 Claudinho Vox (talking vowel filter) amount (fully left = off)</description>
+                <status>0xB0</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appBeatSize</key>
+                <description>MIXXXO app (channel 2): deck 1 beat size x2</description>
+                <status>0x91</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appBeatSize</key>
+                <description>MIXXXO app (channel 2): deck 1 beat size /2</description>
+                <status>0x91</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appBeatSize</key>
+                <description>MIXXXO app (channel 2): deck 2 beat size x2</description>
+                <status>0x91</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appBeatSize</key>
+                <description>MIXXXO app (channel 2): deck 2 beat size /2</description>
+                <status>0x91</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appMoveMsb</key>
+                <description>MIXXXO app (channel 2): library move, high part</description>
+                <status>0xB1</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appMove</key>
+                <description>MIXXXO app (channel 2): library move, low part (moves)</description>
+                <status>0xB1</status>
+                <midino>0x21</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 1 nudge back (slower while held)</description>
+                <status>0x91</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 1 nudge back (slower while held)</description>
+                <status>0x81</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 1 nudge forward (faster while held)</description>
+                <status>0x91</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 1 nudge forward (faster while held)</description>
+                <status>0x81</status>
+                <midino>0x06</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 2 nudge back (slower while held)</description>
+                <status>0x91</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 2 nudge back (slower while held)</description>
+                <status>0x81</status>
+                <midino>0x07</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 2 nudge forward (faster while held)</description>
+                <status>0x91</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>MIDImix.appNudge</key>
+                <description>MIXXXO app (channel 2): deck 2 nudge forward (faster while held)</description>
+                <status>0x81</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appTab</key>
+                <description>MIXXXO app (channel 2): library Tab</description>
+                <status>0x91</status>
+                <midino>0x09</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appFolder</key>
+                <description>MIXXXO app (channel 2): library open / close folder</description>
+                <status>0x91</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appSortColumn</key>
+                <description>MIXXXO app (channel 2): sort the track list: column</description>
+                <status>0xB1</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appSortOrder</key>
+                <description>MIXXXO app (channel 2): sort the track list: order, sorts</description>
+                <status>0xB1</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>MIDImix.appSync</key>
+                <description>MIXXXO app (channel 2): SYNC, selection to the first row of the track list</description>
+                <status>0x91</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appPing</key>
+                <description>MIXXXO app (channel 2): ping (answered with CC 0x46)</description>
+                <status>0x91</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appLoadNext</key>
+                <description>MIXXXO app (channel 2): deck 1 LOAD NEXT (next row of the track list into the deck)</description>
+                <status>0x91</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appLoadNext</key>
+                <description>MIXXXO app (channel 2): deck 2 LOAD NEXT (next row of the track list into the deck)</description>
+                <status>0x91</status>
+                <midino>0x0E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appLoadNext</key>
+                <description>MIXXXO app (channel 2): left PLAY NEXT</description>
+                <status>0x91</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appLoadNext</key>
+                <description>MIXXXO app (channel 2): right PLAY NEXT</description>
+                <status>0x91</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appSwitchDeck</key>
+                <description>MIXXXO app (channel 2): left side deck 1 / 3</description>
+                <status>0x91</status>
+                <midino>0x11</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>MIDImix.appSwitchDeck</key>
+                <description>MIXXXO app (channel 2): right side deck 2 / 4</description>
+                <status>0x91</status>
+                <midino>0x12</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+        </controls>
+        <outputs/>
+    </controller>
+</MixxxControllerPreset>

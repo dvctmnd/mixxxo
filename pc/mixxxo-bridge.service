@@ -1,0 +1,10 @@
+[Unit]
+Description=MIXXXO Wireless bridge (MIDI from the MIXXXO phone app for Mixxx)
+
+[Service]
+ExecStart=%h/.local/bin/mixxxo-bridge
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
