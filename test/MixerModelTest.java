@@ -59,6 +59,57 @@ public class MixerModelTest {
         return new String[]{"10\tHouse\tP\t12", "11\tAuto DJ\tA\t5", "12\tTech\tP\t30", "13\tHistory 1\tH\t7"};
     }
 
+    static MixerModel.Control find(MixerModel m, String label, int skip) {
+        for (MixerModel.Control c : visible(m)) {
+            if (label.equals(c.label) && skip-- == 0) return c;
+        }
+        return null;
+    }
+
+    static void press(MixerModel m, MixerModel.Control c) {
+        m.touch(new int[]{1}, new int[]{c.x + c.w / 2}, new int[]{c.y + c.h / 2}, 1, 1000);
+        m.touch(new int[0], new int[0], new int[0], 0, 1100);
+    }
+
+    static void speedTest() {
+        List<int[]> sent = new ArrayList<>();
+        MixerModel m = new MixerModel((s, d1, d2) -> sent.add(new int[]{s, d1, d2}));
+        m.layout(1600);
+        m.setLayer(MixerModel.LAYER_MIX);
+        ok("speed starts at 0.0%", m.speedText(0).equals("0.0%") && m.speedText(1).equals("0.0%"));
+        press(m, find(m, "+0.1", 0));
+        ok("deck 1: +0.1 -> +0.1%", m.speedText(0).equals("+0.1%") && m.speedText(1).equals("0.0%"));
+        press(m, find(m, "+0.1", 0));
+        press(m, find(m, "+1.0", 0));
+        ok("deck 1: +0.1 +0.1 +1.0 -> +1.2%", m.speedText(0).equals("+1.2%"));
+        press(m, find(m, "-1.0", 0));
+        press(m, find(m, "-0.1", 0));
+        ok("deck 1: back to +0.1%", m.speedText(0).equals("+0.1%"));
+        for (int i = 0; i < 20; i++) press(m, find(m, "-1.0", 1));
+        ok("deck 2: clamps at -9.5%", Math.abs(m.speedPct(1) + 9.5) < 0.05);
+        for (int i = 0; i < 40; i++) press(m, find(m, "+1.0", 1));
+        ok("deck 2: clamps at +9.5%", Math.abs(m.speedPct(1) - 9.5) < 0.05);
+        // every step of 0.1 % is exact (within 0.02 %) and goes out as the two fader CCs
+        boolean exact = true;
+        for (int t = -95; t <= 95; t++) {
+            m.speedSet(0, t / 10.0);
+            if (Math.abs(m.speedPct(0) - t / 10.0) > 0.02) exact = false;
+        }
+        ok("all 191 steps of 0.1 % are exact", exact);
+        sent.clear();
+        m.speedSet(0, 3.0);
+        boolean cc = false;
+        for (int[] x : sent) if (x[0] == 0xB0 && (x[1] == 0x17 || x[1] == 0x1B)) cc = true;
+        ok("speed goes out as CC 0x17 / 0x1B (deck 1)", cc);
+        sent.clear();
+        m.speedSet(1, 3.0);
+        cc = false;
+        for (int[] x : sent) if (x[0] == 0xB0 && (x[1] == 0x31 || x[1] == 0x1F)) cc = true;
+        ok("speed goes out as CC 0x31 / 0x1F (deck 2)", cc);
+        press(m, find(m, "0.0%", 0));   // the display button of deck 1
+        ok("tap on the display: back to 0", m.speedText(0).equals("0.0%") && Math.abs(m.speedPct(1) - 3.0) < 0.05);
+    }
+
     public static void main(String[] a) {
         List<int[]> sent = new ArrayList<>();
         for (boolean portrait : new boolean[]{false, true}) {
@@ -79,6 +130,12 @@ public class MixerModelTest {
                     "LOOP", "LOOP IN", "LOOP OUT", "JUMP -", "JUMP +", "BEAT x2", "BEAT /2", "PLAY"}) {
                 ok(o + " FX: " + l + " is there", has(m, l));
             }
+
+            // MIX: speed +/- buttons instead of speed faders
+            m.setLayer(MixerModel.LAYER_MIX);
+            ok(o + " MIX: no speed faders", !has(m, "SPEED HARD") && !has(m, "SPEED SOFT"));
+            ok(o + " MIX: speed buttons", has(m, "+1.0") && has(m, "+0.1") && has(m, "-0.1") && has(m, "-1.0") && has(m, "0.0%"));
+            m.setLayer(MixerModel.LAYER_FX);
 
             // BOTH is gone
             m.setLayer(3);
@@ -132,6 +189,7 @@ public class MixerModelTest {
             m.plUp(0);
             ok(o + " LIB list: scroll stops at the top", m.plFirst == 0);
         }
+        speedTest();
         System.out.println(checks + " checks, " + fails + " failed");
         if (fails > 0) System.exit(1);
     }

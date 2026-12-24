@@ -8,7 +8,7 @@
 //                                                         tree and the track list
 //   Mute 8    (0x16)   move down, hold to keep moving     open / close the selected folder
 //                                                         in the folder tree
-//   Mute 1    (0x01)   deck 1 loop on/off                 same
+//   Mute 1    (0x01)   deck 1 loop (selected beat size)   same
 //   Mute 6    (0x10)   deck 2 loop on/off                 same
 //                      (LED blinks in time with the loop while it is running)
 //   Mute 2    (0x04)   deck 1 loop in          (bound in the XML)
@@ -283,13 +283,17 @@ MIDImix.beatSizeButton = function (factor) {
 MIDImix.beatSizeUp = MIDImix.beatSizeButton(2);      // Bank Left
 MIDImix.beatSizeDown = MIDImix.beatSizeButton(0.5);  // Bank Right
 
-// ---- Mute 1 / Mute 6: loop on/off (same with or without shift) --------------
-// Works like the loop button in the Mixxx skin: if no loop is running it starts
-// a beat loop of the current beat size at the play position, if a loop is
-// running (also one set with loop in / loop out) it switches it off.
+// ---- Mute 1 / Mute 6: loop with the selected beat size (same with or without shift) ----
+// LOOP always starts a beat loop of the selected beat size at the play position,
+// also when another loop (e.g. one set with loop in / loop out, or one of another
+// size) is running: that loop is replaced. Pressing LOOP again while the beat loop
+// of the selected size is running switches it off.
 MIDImix.loopToggle = function (channel, control, value, status, group) {
     if (!MIDImix.isPress(status, value)) { return; }
-    var key = engine.getValue(group, "loop_enabled") ? "reloop_toggle" : "beatloop_activate";
+    var size = engine.getValue(group, "beatloop_size");
+    var sameRunning = engine.getValue(group, "loop_enabled")
+        && engine.getValue(group, "beatloop_" + size + "_enabled");
+    var key = sameRunning ? "reloop_toggle" : "beatloop_activate";
     engine.setValue(group, key, 1);
     engine.setValue(group, key, 0);
 };

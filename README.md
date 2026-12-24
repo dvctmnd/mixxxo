@@ -11,8 +11,12 @@ AKAI MIDImix mit dem **NEUNEUNEUNEU**-Mapping. Die Lichter kommen von Mixxx zur�
 | Seite | Inhalt |
 |---|---|
 | **LIB** | Nur die **Playlists** von Mixxx. Tippen öffnet eine Playlist und zeigt ihre Titel; mit **< PLAYLISTS** geht es zurück. Suchen, LOAD und PLAY pro Deck, UP / DOWN / TAB / FOLDER. |
-| **MIX** | Nur die große Fader-Ansicht: lange Fader, EQ / Gain / Filter, Loop, Beat-Größe, Nudge, LOAD NEXT / PLAY und die beweglichen Wellenformen beider Decks. |
+| **MIX** | Nur die große Fader-Ansicht: lange Fader (Volume, FX MIX), EQ / Gain / Filter, **Tempo mit + / − Buttons**, Loop, Beat-Größe, Nudge, NEXT / PLAY und die beweglichen Wellenformen beider Decks. Querformat und Hochformat sind getrennt gestaltet. |
 | **FX** | Pro Deck alle Effekte (Claudinho REWIND / SPIRAL / VOX, FX WET / AMOUNT / SELECT) und alle Loops und Jumps (LOOP, LOOP IN, LOOP OUT, JUMP -/+, BEAT x2 und /2, PLAY), die Fader darunter. |
+
+**Tempo:** Pro Deck gibt es `+1.0`, `+0.1`, eine Anzeige, `-0.1` und `-1.0` (Prozent, `+` = schneller). Ein Tipp auf die Anzeige setzt das Tempo auf 0.0 % zurück. Die Schritte sind auf 0,1 % genau, der Bereich ist ±9,5 %.
+
+**LOOP** startet immer einen Loop in der gerade gewählten Beat-Größe (BEAT x2 / /2) und ersetzt dabei einen schon laufenden Loop. Noch einmal drücken, solange dieser Loop läuft, schaltet ihn aus. (Dafür muss das aktuelle Mapping `pc/controllers/NEUNEUNEUNEU.js` in Mixxx geladen sein.)
 
 Das MIXXXO-Logo oben öffnet die Einstellungen (Bildschirmlage, Sortierung, AUTO DELAY).
 

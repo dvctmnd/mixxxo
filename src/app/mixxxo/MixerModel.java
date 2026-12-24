@@ -99,8 +99,8 @@ public final class MixerModel {
     public static final int LAYER_H = 40;
     // nudge buttons in the master section (deck 1 row, deck 2 row), above SHIFT
     public static final int NUDGE_Y = 252;
-    /** MIX big faders: deck 1 VOLUME, SPEED HARD, SPEED SOFT, FX MIX (-1), deck 2 SPEED SOFT, HARD, VOLUME. */
-    static final int[] BIG_FADER_ORDER = {0, 1, 2, -1, 3, 4, 5};
+    /** MIX big faders: deck 1 VOLUME, FX MIX (-1), deck 2 VOLUME (the speed has + / - buttons). */
+    static final int[] BIG_FADER_ORDER = {0, -1, 5};
     public static final int NUDGE_ROW = 52;
 
     public static final int LAYER_MIX = 0, LAYER_FX = 1, LAYER_LIB = 2;
@@ -326,6 +326,8 @@ public final class MixerModel {
     private final Control bankLeft, bankRight, solo, masterFader;
     private final Control[] beatButtons = new Control[4];
     private final Control[] nudgeButtons = new Control[4];
+    /** Per deck: speed +1.0 %, +0.1 %, the display (tap = back to 0), -0.1 %, -1.0 %. */
+    private final Control[][] speedBtn = new Control[2][5];
     private final Control tabButton, folderButton, syncButton, searchButton, backButton, autoButton, mainButton;
     private final Control[] loadNext = new Control[2], playNext = new Control[2], switchButtons = new Control[2];
     /** The deck each side plays: left 1 or 3, right 2 or 4 (Mixxx says). */
@@ -429,6 +431,13 @@ public final class MixerModel {
         c.add(searchButton);
         backButton = new Control(Kind.BUTTON, LOCAL, 1, "< PLAYLISTS", null, LIB, 0);
         c.add(backButton);
+        String[] speedLabel = {"+1.0", "+0.1", "0.0%", "-0.1", "-1.0"};
+        for (int d = 0; d < 2; d++) {
+            for (int k = 0; k < 5; k++) {
+                speedBtn[d][k] = new Control(Kind.BUTTON, LOCAL, 10 + d * 5 + k, speedLabel[k], null, deckColor(d), 0);
+                c.add(speedBtn[d][k]);
+            }
+        }
         autoButton = new Control(Kind.BUTTON, LOCAL, 2, "AUTO DELAY", null, SHIFT, 0);
         c.add(autoButton);
         // SYNC TO MAIN: every knob and fader of the phone sent to Mixxx again, so Mixxx matches the phone
@@ -476,9 +485,9 @@ public final class MixerModel {
     public static final int PORTRAIT_H = 1280;
     static final int[] PORTRAIT_LAYER_W = {70, 70, 70};
     /** MIX / FX / LIB: the faders from left to right (strip numbers): deck 1, headphones, deck 2 mirrored. */
-    static final int[] FADER_ORDER = {0, 1, 2, 6, 7, 3, 4, 5};
+    static final int[] FADER_ORDER = {0, 6, 7, 5};
     /** Portrait: the same with FX MIX (-1) in the middle. */
-    static final int[] PORTRAIT_FADER_ORDER = {0, 1, 2, 6, -1, 7, 3, 4, 5};
+    static final int[] PORTRAIT_FADER_ORDER = {0, 6, -1, 7, 5};
 
     /** Landscape: spreads everything over the given width (design units, 720 high). */
     public void layout(int width) {
@@ -582,6 +591,12 @@ public final class MixerModel {
         }
     }
 
+    /** The faders of `order` spread over `total` width from x0, with a gap of 4 between them. */
+    private void faderRow(int[] order, int x0, int total, int y, int h, int faderInset) {
+        int w = (total - 4 * (order.length - 1)) / order.length;
+        faderColumns(order, x0, w + 4, w, y, h, faderInset);
+    }
+
     /** Two big buttons per deck in a row (deck 2 mirrored): pairs[d] = {outer, inner} notes. */
     private void bigPairs(int[][] pairs, int x0, int x1, int dw, int y, int h) {
         int bw = (dw - 16 - 10) / 2;
@@ -681,7 +696,7 @@ public final class MixerModel {
             library(STRIP_X0 + dw + 4, PANEL_Y, span - 2 * dw - 8, TOP_BOTTOM - PANEL_Y, 404, 46, true);
             bpmLabels(STRIP_X0 + dw - 8, px1 + dw - 8, PANEL_Y + 8);
         }
-        faderColumns(FADER_ORDER, STRIP_X0, step, stripW, FADER_PANEL_Y, end - FADER_PANEL_Y, FADER_Y - FADER_PANEL_Y);
+        faderRow(FADER_ORDER, STRIP_X0, 8 * step - 4, FADER_PANEL_Y, end - FADER_PANEL_Y, FADER_Y - FADER_PANEL_Y);
     }
 
     /**
@@ -691,6 +706,28 @@ public final class MixerModel {
      * the beat LEDs and the master row (settings, USB, pages, BIG FADERS, AUTO DELAY,
      * SHIFT), under it the moving waveforms. Fills the whole screen.
      */
+    /** The speed buttons of deck side d stacked in a column: +1.0, +0.1, display, -0.1, -1.0. */
+    private void speedButtons(int d, int x, int y, int w, int h) {
+        int gap = 6, bh = (h - 4 * gap) / 5;
+        for (int k = 0; k < 5; k++) {
+            show(speedBtn[d][k], x, y + k * (bh + gap), w, bh);
+            speedBtn[d][k].big = true;
+        }
+    }
+
+    /** The speed buttons of deck side d in one row: -1.0, -0.1, display, +0.1, +1.0. */
+    private void speedRow(int d, int x, int y, int w, int h) {
+        int gap = 6, dispW = w * 24 / 100, bw = (w - dispW - 4 * gap) / 4;
+        int[] order = {4, 3, 2, 1, 0};
+        int bx = x;
+        for (int k : order) {
+            int cw = k == 2 ? dispW : bw;
+            show(speedBtn[d][k], bx, y, cw, h);
+            speedBtn[d][k].big = k == 2;
+            bx += cw + gap;
+        }
+    }
+
     private void layoutBigLandscape() {
         final int W = designW, top = PANEL_Y, end = PANEL_Y + PANEL_H, gap = 4;
         int dw = Math.max(170, Math.min(230, W * 12 / 100));
@@ -738,14 +775,19 @@ public final class MixerModel {
             set(wave[d], cx0 + 6, wy + 6, cw - 12, waveH - 10);
         }
         showWaves = true;
-        // columns: SPEED HARD, SPEED SOFT, EQ, GAIN, VOLUME 1, FX MIX, VOLUME 2, GAIN, EQ, SPEED SOFT, SPEED HARD
-        int kw = cw * 11 / 100, fw = (cw - 4 * kw - 10 * gap) / 7;
+        // columns: SPEED 1, EQ, GAIN, VOLUME 1, FX MIX, VOLUME 2, GAIN, EQ, SPEED 2
+        int sw = cw * 14 / 100, kw = cw * 11 / 100, fw = (cw - 2 * sw - 4 * kw - 8 * gap) / 3;
         int[][] eq = {{0x14, 0x15, 0x16}, {0x2E, 0x2F, 0x30}}, gain = {{0x10, 0x11, 0x12}, {0x32, 0x33, 0x34}};
-        int[] cols = {1, 2, -10, -20, 0, -1, 5, -21, -11, 3, 4};   // strip faders, -1 FX MIX, -1d knob columns
+        int[] cols = {-30, -10, -20, 0, -1, 5, -21, -11, -31};   // strip faders, -1 FX MIX, -1d knobs, -3d speed
         x = cx0;
         int knobY = py + 28, rowKnob = (ph - 30) / 3;
         for (int col : cols) {
-            if (col <= -10) {
+            if (col <= -30) {
+                int d = (-col) % 10;
+                panel(x, py, sw, ph, deckColor(d), "D" + (d + 1) + " SPEED");
+                speedButtons(d, x + 6, py + 30, sw - 12, ph - 36);
+                x += sw + gap;
+            } else if (col <= -10) {
                 int d = (-col) % 10;
                 boolean isEq = -col < 20;
                 panel(x, py, kw, ph, deckColor(d), "D" + (d + 1) + (isEq ? " EQ" : " GAIN"));
@@ -817,20 +859,7 @@ public final class MixerModel {
         show(autoButton, 172, 66, 74, BTN_H);
         show(mainButton, 250, 66, 74, BTN_H);
         if (layer == LAYER_MIX) {
-            // per deck two knob columns (EQ outside, GAIN inside), the NUDGE buttons below
-            // them, then 7 long faders (no PHONES / CUE MIX)
-            int kw = (dw - 4) / 2;
-            int[] eqX = {x0, x1 + dw - kw}, gainX = {x0 + kw + 4, x1};
-            bigFaderKnobs(eqX, gainX, kw, 148, 130, 120, 420);
-            int nbw = (dw - 16 - 10) / 2;
-            for (int d = 0; d < 2; d++) {
-                int x = d == 0 ? x0 : x1;
-                panel(x, 544, dw, 76, deckColor(d), null);
-                show(nudgeButtons[2 * d], x + 8, 556, nbw, 56);
-                show(nudgeButtons[2 * d + 1], x + 18 + nbw, 556, nbw, 56);
-            }
-            int total = x1 + dw - x0, fw = (total - 6 * 4) / 7;
-            faderColumns(BIG_FADER_ORDER, x0, fw + 4, fw, 624, end - 624, 4);
+            layoutPortraitMix(x0, x1, dw, end);
             return;
         }
         if (layer == LAYER_FX) {
@@ -855,7 +884,49 @@ public final class MixerModel {
             bpmLabels(x0 + dw - 10, x1 + dw - 10, 128);
             library(x0, 284, PORTRAIT_W - 16, 722, 960, 44, true);
         }
-        faderColumns(PORTRAIT_FADER_ORDER, x0, colStep, colW, 1010, end - 1010, 4);
+        faderRow(PORTRAIT_FADER_ORDER, x0, PORTRAIT_W - 16, 1010, end - 1010, 4);
+    }
+
+    /**
+     * Portrait MIX, top to bottom: both waveforms, per deck the transport (LOOP, PLAY,
+     * beat size, nudge, NEXT / PLAY NEXT, deck switch), EQ and GAIN knobs, the speed
+     * buttons, and at the bottom the long faders (VOLUME 1, FX MIX, VOLUME 2).
+     */
+    private void layoutPortraitMix(int x0, int x1, int dw, int end) {
+        portraitWaves(120, 92);
+        int y = 316;
+        for (int d = 0; d < 2; d++) {
+            int x = d == 0 ? x0 : x1, col = deckColor(d), in = x + 8, iw = dw - 16, half = (iw - 8) / 2;
+            panel(x, y, dw, 312, col, null);
+            Control loop = buttonByNote[d == 0 ? NOTE_LOOP1 : NOTE_LOOP2], play = buttonByNote[d == 0 ? NOTE_PLAY1 : NOTE_PLAY2];
+            int r = y + 8;
+            show(loop, in, r, half, 70);
+            show(play, in + half + 8, r, iw - half - 8, 70);
+            loop.big = play.big = true;
+            r += 70 + 8;
+            int bw = (iw - 16 - 72) / 2;
+            show(beatButtons[2 * d], in, r, bw, 54);
+            show(beatButtons[2 * d + 1], in + bw + 8 + 72 + 8, r, bw, 54);
+            set(beatDisplay[d], in + bw + 8, r, 72, 54);
+            r += 54 + 8;
+            show(nudgeButtons[2 * d], in, r, half, 54);
+            show(nudgeButtons[2 * d + 1], in + half + 8, r, iw - half - 8, 54);
+            nudgeButtons[2 * d].big = nudgeButtons[2 * d + 1].big = true;
+            r += 54 + 8;
+            show(playNext[d], in, r, half, 54);
+            show(loadNext[d], in + half + 8, r, iw - half - 8, 54);
+            r += 54 + 8;
+            show(switchButtons[d], in, r, iw, 36);
+        }
+        int kw = (dw - 4) / 2;
+        int[] eqX = {x0, x1 + dw - kw}, gainX = {x0 + kw + 4, x1};
+        bigFaderKnobs(eqX, gainX, kw, 662, 88, 632, 296);
+        for (int d = 0; d < 2; d++) {
+            int x = d == 0 ? x0 : x1;
+            panel(x, 932, dw, 82, deckColor(d), null);
+            speedRow(d, x + 8, 942, dw - 16, 62);
+        }
+        faderRow(BIG_FADER_ORDER, x0, PORTRAIT_W - 16, 1018, end - 1018, 4);
     }
 
     private void bpmLabels(int right0, int right1, int y) {
@@ -981,6 +1052,11 @@ public final class MixerModel {
     }
 
     public String labelOf(Control c) {
+        for (int d = 0; d < 2; d++) {
+            if (c == speedBtn[d][2]) {
+                return speedText(d);
+            }
+        }
         if (c == autoButton) {
             return autoDelay ? "DLY " + (-leadMs()) + "ms" : "AUTO DLY";
         }
@@ -1046,6 +1122,49 @@ public final class MixerModel {
             gotoTrack(library.viewTrack(row));
         }
         return true;
+    }
+
+    // ---- speed: + / - buttons instead of the hard and soft faders ----
+    // The mapping adds a hard fader (+/- 8 %) and a soft fader (+/- 1.5 %); the buttons set both
+    // faders so that their sum is the wanted speed, in steps of 0.1 %. 64 = 0, lower = faster.
+
+    static final double SPEED_HARD = 8, SPEED_SOFT = 1.5;
+
+    private static double faderUnit(int value) {
+        return Math.min(1, (64 - value) / 63.0);
+    }
+
+    private Control speedFader(int d, boolean hard) {
+        return stripFaders[d == 0 ? (hard ? 1 : 2) : (hard ? 4 : 3)];
+    }
+
+    /** The speed of deck side d (0 / 1) in percent, + = faster, from the two fader values. */
+    public double speedPct(int d) {
+        return faderUnit(speedFader(d, true).value) * SPEED_HARD + faderUnit(speedFader(d, false).value) * SPEED_SOFT;
+    }
+
+    public String speedText(int d) {
+        double p = Math.round(speedPct(d) * 10) / 10.0;
+        return (p > 0 ? "+" : "") + String.format(java.util.Locale.ROOT, "%.1f", p) + "%";
+    }
+
+    /** Sets the speed of side d to pct percent (rounded to 0.1, within +/- 9.5). */
+    public void speedSet(int d, double pct) {
+        pct = Math.max(-(SPEED_HARD + SPEED_SOFT), Math.min(SPEED_HARD + SPEED_SOFT, Math.round(pct * 10) / 10.0));
+        int h = (int) Math.max(-63, Math.min(63, Math.round(pct / SPEED_HARD * 63)));
+        double rest = pct - h * SPEED_HARD / 63;
+        int f = (int) Math.max(-63, Math.min(63, Math.round(rest / SPEED_SOFT * 63)));
+        setValue(speedFader(d, true), 64 - h);
+        setValue(speedFader(d, false), 64 - f);
+    }
+
+    private void speedPress(int d, int k) {
+        double[] step = {1.0, 0.1, 0, -0.1, -1.0};
+        if (k == 2) {
+            speedSet(d, 0);
+        } else {
+            speedSet(d, Math.round(speedPct(d) * 10) / 10.0 + step[k]);
+        }
     }
 
     // ---- playlists (LIB page shows only these until one is opened) ----
@@ -1538,6 +1657,13 @@ public final class MixerModel {
             }
             if (down && c == backButton) {
                 closePlaylist();
+            }
+            for (int d = 0; d < 2; d++) {
+                for (int k = 0; k < 5; k++) {
+                    if (down && c == speedBtn[d][k]) {
+                        speedPress(d, k);
+                    }
+                }
             }
             return;
         }
